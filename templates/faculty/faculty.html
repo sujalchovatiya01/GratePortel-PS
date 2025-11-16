@@ -1,0 +1,390 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<!-- Dashboard Header -->
+<header class="fac-dashboard-header">
+    <div class="fac-header-content">
+        <h1>Faculty Dashboard</h1>
+        <p>Manage your classes, students, and performance — all in one place.</p>
+    </div>
+</header>
+
+<!-- Dashboard Cards -->
+<main class="fac-dashboard-main">
+    <div class="fac-cards-container">
+
+        <!-- Class Management Card -->
+        <div class="fac-card">
+            <i class="fas fa-chalkboard-teacher"></i>
+            <h3>Class Management</h3>
+            <p>Manage your class lists and student enrollments</p>
+            <button class="fac-card-btn" data-overlay="fac-class-overlay">Open</button>
+        </div>
+
+        <!-- Attendance Tracker Card -->
+        <div class="fac-card">
+            <i class="fas fa-clipboard-check"></i>
+            <h3>Attendance Tracker</h3>
+            <p>Mark and view student attendance records</p>
+            <button class="fac-card-btn" data-overlay="fac-attendance-overlay">Open</button>
+        </div>
+
+        <!-- Gradebook Card -->
+        <div class="fac-card">
+            <i class="fas fa-book-open"></i>
+            <h3>Gradebook</h3>
+            <p>Upload and manage student grades</p>
+            <button class="fac-card-btn" data-overlay="fac-gradebook-overlay">Open</button>
+        </div>
+
+        <!-- Assignments Card -->
+        <div class="fac-card">
+            <i class="fas fa-tasks"></i>
+            <h3>Assignments</h3>
+            <p>View, create and manage assignments</p>
+            <button class="fac-card-btn" data-overlay="fac-assignments-overlay">Open</button>
+        </div>
+
+        <!-- Messages Card -->
+        <div class="fac-card">
+            <i class="fas fa-comments"></i>
+            <h3>Messages</h3>
+            <p>Communicate with students and colleagues</p>
+            <button class="fac-card-btn" data-overlay="fac-messages-overlay">Open</button>
+        </div>
+
+        <!-- Profile Card -->
+        <div class="fac-card">
+            <i class="fas fa-user-circle"></i>
+            <h3>Profile</h3>
+            <p>View and update your profile information</p>
+            <button class="fac-card-btn" data-overlay="fac-profile-overlay">Open</button>
+        </div>
+    </div>
+</main>
+
+<!-- Overlay Background -->
+<div class="fac-overlay-bg" id="fac-overlay-bg"></div>
+
+<!-- Profile Overlay -->
+<div class="fac-overlay-card" id="fac-profile-overlay">
+    <div class="fac-overlay-header">
+        <h2>Profile Information</h2>
+        <button class="fac-close-overlay">&times;</button>
+    </div>
+    <div class="fac-overlay-content">
+        <div class="fac-profile-pic-container">
+            <img src="https://ui-avatars.com/api/?name=Dr+Smith&background=0D8ABC&color=fff&size=150" alt="Profile Picture">
+            <button class="fac-edit-btn">Edit Picture</button>
+        </div>
+        <div class="fac-profile-details">
+            <div class="fac-form-group">
+                <label for="fac-faculty-name">Full Name</label>
+                <input type="text" id="fac-faculty-name" value="Dr. Smith" readonly>
+            </div>
+            <div class="fac-form-group">
+                <label for="fac-faculty-dept">Department</label>
+                <input type="text" id="fac-faculty-dept" value="Computer Science" readonly>
+            </div>
+            <div class="fac-form-group">
+                <label for="fac-faculty-email">Email</label>
+                <input type="email" id="fac-faculty-email" value="dr.smith@university.edu" readonly>
+            </div>
+            <div class="fac-form-group">
+                <label for="fac-faculty-id">Faculty ID</label>
+                <input type="text" id="fac-faculty-id" value="FAC-2023-CS-001" readonly>
+            </div>
+            <div class="fac-form-group">
+                <label for="fac-faculty-phone">Phone</label>
+                <input type="tel" id="fac-faculty-phone" value="+1 (555) 123-4567" readonly>
+            </div>
+        </div>
+        <div class="fac-overlay-actions">
+            <button class="fac-edit-details-btn">Edit Details</button>
+            <button class="fac-save-changes-btn" style="display: none;">Save Changes</button>
+            <button class="fac-close-btn">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- Class Management Overlay -->
+<div class="fac-overlay-card" id="fac-class-overlay">
+    <div class="fac-overlay-header">
+        <h2>Class Management</h2>
+        <button class="fac-close-overlay">&times;</button>
+    </div>
+    <div class="fac-overlay-content">
+        <div class="fac-class-header">
+            <h3>CS101 - Introduction to Programming</h3>
+            <button class="fac-add-student-btn">Add Student</button>
+        </div>
+        <div class="fac-table-container">
+            <table class="fac-students-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Roll Number</th>
+                        <th>Email</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>John Doe</td>
+                        <td>R001</td>
+                        <td>john.doe@student.edu</td>
+                        <td><button class="fac-remove-btn">Remove</button></td>
+                    </tr>
+                    <tr>
+                        <td>Jane Smith</td>
+                        <td>R002</td>
+                        <td>jane.smith@student.edu</td>
+                        <td><button class="fac-remove-btn">Remove</button></td>
+                    </tr>
+                    <tr>
+                        <td>Michael Johnson</td>
+                        <td>R003</td>
+                        <td>michael.j@student.edu</td>
+                        <td><button class="fac-remove-btn">Remove</button></td>
+                    </tr>
+                    <tr>
+                        <td>Sarah Williams</td>
+                        <td>R004</td>
+                        <td>sarah.w@student.edu</td>
+                        <td><button class="fac-remove-btn">Remove</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="fac-overlay-actions">
+            <button class="fac-close-btn">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- Attendance Overlay -->
+<div class="fac-overlay-card" id="fac-attendance-overlay">
+    <div class="fac-overlay-header">
+        <h2>Attendance Tracker</h2>
+        <button class="fac-close-overlay">&times;</button>
+    </div>
+    <div class="fac-overlay-content">
+        <div class="fac-attendance-controls">
+            <div class="fac-form-group">
+                <label for="fac-class-select">Select Class</label>
+                <select id="fac-class-select">
+                    <option value="cs101">CS101 - Introduction to Programming</option>
+                    <option value="cs201">CS201 - Data Structures</option>
+                    <option value="cs301">CS301 - Algorithms</option>
+                </select>
+            </div>
+            <div class="fac-form-group">
+                <label for="fac-date-picker">Date</label>
+                <input type="date" id="fac-date-picker" value="2023-10-15">
+            </div>
+        </div>
+        <div class="fac-attendance-list">
+            <h3>Mark Attendance</h3>
+            <div class="fac-attendance-item">
+                <span>John Doe (R001)</span>
+                <div class="fac-attendance-options">
+                    <label><input type="radio" name="fac-attendance1" value="present" checked> Present</label>
+                    <label><input type="radio" name="fac-attendance1" value="absent"> Absent</label>
+                </div>
+            </div>
+            <div class="fac-attendance-item">
+                <span>Jane Smith (R002)</span>
+                <div class="fac-attendance-options">
+                    <label><input type="radio" name="fac-attendance2" value="present" checked> Present</label>
+                    <label><input type="radio" name="fac-attendance2" value="absent"> Absent</label>
+                </div>
+            </div>
+            <div class="fac-attendance-item">
+                <span>Michael Johnson (R003)</span>
+                <div class="fac-attendance-options">
+                    <label><input type="radio" name="fac-attendance3" value="present"> Present</label>
+                    <label><input type="radio" name="fac-attendance3" value="absent" checked> Absent</label>
+                </div>
+            </div>
+            <div class="fac-attendance-item">
+                <span>Sarah Williams (R004)</span>
+                <div class="fac-attendance-options">
+                    <label><input type="radio" name="fac-attendance4" value="present" checked> Present</label>
+                    <label><input type="radio" name="fac-attendance4" value="absent"> Absent</label>
+                </div>
+            </div>
+        </div>
+        <div class="fac-overlay-actions">
+            <button class="fac-submit-btn">Submit Attendance</button>
+            <button class="fac-close-btn">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- Gradebook Overlay -->
+<div class="fac-overlay-card" id="fac-gradebook-overlay">
+    <div class="fac-overlay-header">
+        <h2>Gradebook</h2>
+        <button class="fac-close-overlay">&times;</button>
+    </div>
+    <div class="fac-overlay-content">
+        <div class="fac-gradebook-controls">
+            <div class="fac-form-group">
+                <label for="fac-course-select">Select Course</label>
+                <select id="fac-course-select">
+                    <option value="cs101">CS101 - Introduction to Programming</option>
+                    <option value="cs201">CS201 - Data Structures</option>
+                    <option value="cs301">CS301 - Algorithms</option>
+                </select>
+            </div>
+            <div class="fac-upload-section">
+                <h3>Upload Grades</h3>
+                <div class="fac-file-upload">
+                    <input type="file" id="fac-grade-file" accept=".csv,.xlsx,.xls">
+                    <label for="fac-grade-file" class="fac-file-label">Choose File</label>
+                    <span class="fac-file-name">No file chosen</span>
+                </div>
+                <button class="fac-upload-btn">Upload</button>
+            </div>
+        </div>
+        <div class="fac-grades-table-container">
+            <h3>Current Grades</h3>
+            <table class="fac-grades-table">
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Assignment 1</th>
+                        <th>Assignment 2</th>
+                        <th>Midterm</th>
+                        <th>Final</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>John Doe</td>
+                        <td>85</td>
+                        <td>90</td>
+                        <td>88</td>
+                        <td>92</td>
+                        <td>89.5</td>
+                    </tr>
+                    <tr>
+                        <td>Jane Smith</td>
+                        <td>92</td>
+                        <td>88</td>
+                        <td>95</td>
+                        <td>90</td>
+                        <td>91.0</td>
+                    </tr>
+                    <tr>
+                        <td>Michael Johnson</td>
+                        <td>78</td>
+                        <td>82</td>
+                        <td>80</td>
+                        <td>85</td>
+                        <td>81.5</td>
+                    </tr>
+                    <tr>
+                        <td>Sarah Williams</td>
+                        <td>95</td>
+                        <td>92</td>
+                        <td>90</td>
+                        <td>94</td>
+                        <td>92.5</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="fac-overlay-actions">
+            <button class="fac-close-btn">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- Messages Overlay -->
+<div class="fac-overlay-card" id="fac-messages-overlay">
+    <div class="fac-overlay-header">
+        <h2>Messages</h2>
+        <button class="fac-close-overlay">&times;</button>
+    </div>
+    <div class="fac-overlay-content">
+        <div class="fac-messages-container">
+            <div class="fac-message-thread">
+                <div class="fac-message received">Hello Professor, I have a question about the assignment.</div>
+                <div class="fac-message sent">Sure, what is your question?</div>
+                <div class="fac-message received">Can I submit it tomorrow morning?</div>
+                <div class="fac-message sent">Yes, that's fine. Please ensure it's before 10 AM.</div>
+            </div>
+            <div class="fac-message-input">
+                <input type="text" id="fac-message-text" placeholder="Type a message...">
+                <button class="fac-send-btn"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Assignments Overlay -->
+<div class="fac-overlay-card" id="fac-assignments-overlay">
+    <div class="fac-overlay-header">
+        <h2>Assignments</h2>
+        <button class="fac-close-overlay">&times;</button>
+    </div>
+    <div class="fac-overlay-content">
+        <div class="fac-assignments-header">
+            <h3>Your Assignments</h3>
+            <button class="fac-new-assignment-btn">New Assignment</button>
+        </div>
+        <div class="fac-table-container">
+            <table class="fac-assignments-table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Course</th>
+                        <th>Due Date</th>
+                        <th>Submissions</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Programming Basics</td>
+                        <td>CS101</td>
+                        <td>2023-11-15</td>
+                        <td>24/30</td>
+                        <td>
+                            <button class="fac-view-btn">View</button>
+                            <button class="fac-edit-btn">Edit</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Data Structures Project</td>
+                        <td>CS201</td>
+                        <td>2023-11-20</td>
+                        <td>18/25</td>
+                        <td>
+                            <button class="fac-view-btn">View</button>
+                            <button class="fac-edit-btn">Edit</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Algorithm Analysis</td>
+                        <td>CS301</td>
+                        <td>2023-11-25</td>
+                        <td>15/20</td>
+                        <td>
+                            <button class="fac-view-btn">View</button>
+                            <button class="fac-edit-btn">Edit</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="fac-overlay-actions">
+            <button class="fac-close-btn">Close</button>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

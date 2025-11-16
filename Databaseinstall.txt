@@ -1,0 +1,116 @@
+# 1️⃣ Update system
+sudo apt update && sudo apt upgrade -y
+
+# 2️⃣ Install PostgreSQL server and contrib utilities
+sudo apt install postgresql postgresql-contrib -y
+
+# 3️⃣ Start PostgreSQL service
+sudo systemctl start postgresql
+sudo systemctl enable postgresql
+
+# 5️⃣ Install Python packages
+pip install --upgrade pip
+pip install Django>=5.2 psycopg2-binary>=2.9 django-cors-headers>=4.0
+
+# 6️⃣ Optional: Install pgAdmin GUI
+sudo apt install pgadmin4 -y
+
+==============================
+POSTGRESQL COMPLETE CHEAT SHEET
+==============================
+
+1️⃣ OPEN POSTGRESQL
+------------------
+# Open terminal (Linux/macOS) or Command Prompt/PowerShell (Windows)
+# Connect as postgres superuser
+sudo -u postgres psql
+# Enter postgres password when prompted
+
+2️⃣ CHECK POSTGRESQL VERSION
+----------------------------
+SELECT version();
+
+3️⃣ LIST ALL DATABASES
+----------------------
+\l
+
+4️⃣ CREATE NEW DATABASE
+----------------------
+CREATE DATABASE gradeportal;
+# Connect to the new database
+\c gradeportal
+
+5️⃣ CREATE NEW ROLE / USER
+--------------------------
+-- Create role with login and password
+CREATE ROLE vivek WITH LOGIN PASSWORD 'your_password';
+
+-- Grant necessary privileges for the role
+ALTER ROLE vivek SET client_encoding TO 'utf8';
+ALTER ROLE vivek SET default_transaction_isolation TO 'read committed';
+ALTER ROLE vivek SET timezone TO 'Asia/Kolkata';
+
+-- Grant privileges on the database
+GRANT ALL PRIVILEGES ON DATABASE gradeportal TO vivek;
+
+-- Allow user to create tables:
+ALTER ROLE vivek CREATEDB;
+
+
+-- List roles
+\du
+
+6️⃣ CONNECT AS ROLE/USER
+------------------------
+psql -U vivek -d gradeportal
+# Enter role password
+
+7️⃣ SHOW ALL TABLES
+-------------------
+\dt
+
+8️⃣ VIEW TABLE DATA
+-------------------
+-- View data in any table
+SELECT * FROM table_name;
+
+-- For expanded view
+\x
+SELECT * FROM table_name;
+\x
+
+# for showind table:
+
+SELECT id, username, email, first_name, last_name, role FROM users_user;
+
+
+9️⃣ ADDITIONAL COMMANDS
+-----------------------
+-- List columns of a table
+\d table_name
+
+-- Show role settings
+\du vivek
+
+-- List database connections and info
+\l+
+
+-- Quit PostgreSQL
+\q
+
+🔹 NOTES
+----------
+- Always create roles/users with passwords.
+- Set role parameters like encoding, isolation level, and timezone.
+- Grant only necessary privileges in production.
+- Use \l, \du, \dt, \d often to see structure.
+- Use \x for better query readability.
+- This setup assumes tables already exist; privileges can be granted on them as needed.
+
+
+
+#$ for runing the project
+
+#$ python manage.py runserver --settings=config.settings.dev
+
+
